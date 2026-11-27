@@ -1,5 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service.js';
+import { AppService } from '../services/app.service.js';
+import { Product } from '../types/products.js';
 
 @Controller()
 export class AppController {
@@ -8,5 +9,10 @@ export class AppController {
   @Get()
   getHello(): string {
     return this.appService.getHello();
+  }
+
+  @Get('products')
+  getProducts(): Promise<{ products: Product[] }> {
+    return this.appService.getProducts();
   }
 }
